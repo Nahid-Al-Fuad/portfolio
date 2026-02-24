@@ -1,0 +1,16 @@
+<div class="wrapper">
+  <div class="about-me-section">
+    <div class="about-me-text">
+      <p class="small-paragraph">{{ sectionLabel() }}</p>
+      <h1 class="section-title">{{ sectionTitle() }}</h1>
+      <p class="about-me-section-paragraph">{{ paragraph1() }}</p>
+      <p class="about-me-section-paragraph">{{ paragraph2() }}</p>
+      <p class="about-me-section-paragraph">{{ paragraph3() }}</p>
+      <app-button [text]="buttonText()" (clicked)="handleButtonClick()" />
+    </div>
+    <div class="about-me-photo">
+      <img src="../../assets/nahid.jpg" alt="Profile" />
+      <div class="offset-rectangle"></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,655 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #1e40af;
+  --primary-dark: #1e3a8a;
+  --secondary: #0f172a;
+  --accent: #3b82f6;
+  --bg-light: #f8fafc;
+  --bg-white: #ffffff;
+  --text-dark: #0f172a;
+  --text-gray: #475569;
+  --text-light: #94a3b8;
+  --border: #e2e8f0;
+  --shadow: rgba(30, 64, 175, 0.1);
+  --shadow-lg: rgba(30, 64, 175, 0.15);
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 50%, #dbeafe 100%);
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+// Wrapper
+.wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 80px 20px;
+  animation: fadeIn 0.8s ease-in;
+}
+
+// Typography
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(48px, 6vw, 72px);
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.small-paragraph {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.text-secondary {
+  color: var(--text-gray);
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 600px;
+}
+
+// Animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+// Header
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid var(--border);
+  animation: slideDown 0.6s ease;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.header-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #1e40af 0%, #0f172a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.3s ease;
+}
+
+.logo:hover .logo-text {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo img {
+  height: 36px;
+  transition: all 0.3s ease;
+  filter: brightness(0) saturate(100%) invert(26%) sepia(89%) saturate(4277%) hue-rotate(240deg)
+    brightness(96%) contrast(92%);
+}
+
+.logo:hover img {
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(0) saturate(100%) invert(35%) sepia(89%) saturate(4277%) hue-rotate(240deg)
+    brightness(96%) contrast(92%);
+}
+
+.menu-items {
+  display: flex;
+  gap: 48px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.menu-items a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-gray);
+  position: relative;
+  padding: 8px 0;
+}
+
+.menu-items a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width 0.3s ease;
+}
+
+.menu-items a:hover {
+  color: var(--primary);
+}
+
+.menu-items a:hover::after {
+  width: 100%;
+}
+
+.menu-items span {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+// Button
+.btn {
+  position: relative;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  overflow: hidden;
+  border: none;
+  padding: 16px 48px;
+  margin-top: 32px;
+  border-radius: 12px;
+  font-size: 16px;
+  color: white;
+  box-shadow: 0 8px 32px var(--shadow);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 48px var(--shadow-lg);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn span {
+  position: relative;
+  z-index: 1;
+}
+
+// Introduction Section
+.introduction-section {
+  max-width: 1100px;
+  width: 100%;
+  text-align: left;
+  animation: fadeIn 1s ease;
+}
+
+.greeting-paragraph {
+  animation: fadeIn 1s ease 0.2s backwards;
+}
+
+.my-name {
+  animation: fadeIn 1s ease 0.4s backwards;
+  line-height: 1.1;
+}
+
+.my-role {
+  color: var(--text-gray);
+  font-weight: 700;
+  animation: fadeIn 1s ease 0.6s backwards;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  overflow: visible;
+}
+
+.introduction-section-paragraph {
+  margin-top: 24px;
+  animation: fadeIn 1s ease 0.8s backwards;
+  color: var(--text-gray);
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+// About Me Section
+.about-me-section {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  max-width: 1200px;
+  width: 100%;
+  margin-top: 60px;
+}
+
+.about-me-text {
+  flex: 1;
+  animation: fadeIn 1s ease;
+}
+
+.about-me-section-paragraph {
+  margin-top: 20px;
+  color: var(--text-gray);
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.about-me-photo {
+  flex: 0 0 380px;
+  position: relative;
+  animation: float 6s ease-in-out infinite;
+}
+
+.about-me-photo img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px var(--shadow-lg);
+  transition: all 0.4s ease;
+  border: 3px solid white;
+}
+
+.about-me-photo:hover img {
+  transform: scale(1.02);
+  box-shadow: 0 24px 80px var(--shadow-lg);
+}
+
+.offset-rectangle {
+  position: absolute;
+  top: 24px;
+  left: -24px;
+  width: 100%;
+  height: 380px;
+  border-radius: 24px;
+  border: 3px solid var(--primary);
+  opacity: 0.3;
+  z-index: -1;
+  transition: all 0.4s ease;
+}
+
+.about-me-photo:hover .offset-rectangle {
+  top: 32px;
+  left: -32px;
+  opacity: 0.5;
+}
+
+// Portfolio Section
+.portfolio-section {
+  max-width: 1200px;
+  width: 100%;
+  margin-top: 60px;
+}
+
+.portfolio-text {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.portfolio-container {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  margin-bottom: 80px;
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px var(--shadow);
+  transition: all 0.4s ease;
+}
+
+.portfolio-container:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 64px var(--shadow-lg);
+}
+
+.photo-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.photo-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  transition: all 0.4s ease;
+}
+
+.photo-container:hover img {
+  transform: scale(1.05);
+}
+
+.project-container {
+  flex: 1;
+}
+
+.project-name {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.project-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.project-description {
+  font-size: 17px;
+  color: var(--text-gray);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+// Services Section
+.services-content {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.services-text {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.service-item {
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  border: 2px solid var(--border);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.service-item:hover::before {
+  transform: scaleX(1);
+}
+
+.service-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 64px var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.service-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.service-description {
+  font-size: 16px;
+  color: var(--text-gray);
+  line-height: 1.8;
+}
+
+// Contact Section
+.contact-section {
+  max-width: 800px;
+  width: 100%;
+}
+
+.contact-details {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.contact-info {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-description {
+  font-size: 18px;
+  color: var(--text-gray);
+  line-height: 1.8;
+}
+
+.contact-details a {
+  color: var(--primary);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.contact-details a:hover {
+  color: var(--secondary);
+  text-decoration: underline;
+}
+
+.contact-form {
+  width: 100%;
+  background: white;
+  padding: 48px;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px var(--shadow);
+}
+
+.form-group-contact {
+  margin-bottom: 28px;
+}
+
+.form-group-contact label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.form-group-contact input,
+.form-group-contact textarea {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--bg-light);
+  color: var(--text-dark);
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.form-group-contact input:focus,
+.form-group-contact textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 4px var(--shadow);
+}
+
+.form-group-contact textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.btn-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+// Responsive Design
+@media (max-width: 1024px) {
+  .header-menu {
+    padding: 20px 40px;
+  }
+
+  .about-me-section,
+  .portfolio-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-me-photo {
+    flex: 0 0 320px;
+  }
+
+  .about-me-photo img,
+  .offset-rectangle {
+    height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-menu {
+    padding: 16px 24px;
+  }
+
+  .menu-items {
+    gap: 24px;
+    font-size: 14px;
+  }
+
+  .wrapper {
+    padding: 60px 20px;
+  }
+
+  .section-title {
+    font-size: 40px;
+  }
+
+  .contact-form {
+    padding: 32px 24px;
+  }
+}

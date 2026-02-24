@@ -1,0 +1,11 @@
+<div class="wrapper">
+  <div class="introduction-section">
+    <p class="greeting-paragraph small-paragraph">{{ greetingText() }}</p>
+    <h1 class="my-name section-title">{{ fullName() }}</h1>
+    <h6 class="my-role section-title">{{ roleText() }}</h6>
+    <p class="introduction-section-paragraph">
+      {{ introductionText() }}
+    </p>
+    <app-button [text]="buttonText()" (clicked)="handleButtonClick()" />
+  </div>
+</div>

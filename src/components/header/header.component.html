@@ -1,0 +1,17 @@
+<div class="main-header">
+  <div class="header-menu">
+    <div class="logo">
+      <a routerLink="/">
+        <span class="logo-text">MARS</span>
+      </a>
+    </div>
+    <div class="menu-items">
+      @for (item of menuItems(); track item.route) {
+      <a [routerLink]="item.route">
+        <span>{{ item.number }}</span>
+        {{ item.label }}
+      </a>
+      }
+    </div>
+  </div>
+</div>
